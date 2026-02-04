@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentine</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#ffd6e7;
+  font-family:system-ui,sans-serif;
+  overflow:hidden;
+  transition:background 1s ease;
+}
+
+/* FULL BACKGROUND AFTER YES */
+body.yes-mode{
+  background:url("https://i.imgur.com/fdDa9LH.jpg") center/cover no-repeat fixed;
+}
+
+/* CONFETTI */
+#confettiCanvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* CENTER LOVE TEXT */
+#loveText{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:60px;
+  color:#ff0033;
+  font-weight:900;
+  text-shadow:0 6px 20px rgba(0,0,0,.6);
+  z-index:10000;
+}
+
+/* FIRST PAGE CARD */
+.card{
+  width:90%;
+  max-width:600px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+/* HEART GIF */
+.heart-gif{
+  max-width:240px;
+  width:80%;
+  display:block;
+  margin:10px auto 20px;
+}
+
+button{
+  padding:14px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yesBtn{
+  background:#ff3b7a;
+  color:white;
+}
+
+#noBtn{
+  background:#e5e7eb;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:26px;
+  animation:floatUp 6s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.8);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div id="loveText">I love you ❤️</div>
+
+<!-- 🎵 MUSIC FROM IMGUR MP4 -->
+<video id="loveMusic" loop style="display:none;">
+  <source src="https://i.imgur.com/BMr2RcQ.mp4" type="video/mp4">
+</video>
+
+<!-- FIRST PAGE -->
+<div class="card" id="card">
+
+  <!-- ❤️ YOUR HEART GIF -->
+  <img 
+    class="heart-gif"
+    src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmlraDFzYTlhbmMzcjI4MDlqcHNtcHg3djh1NWw5djRubXc4d3pkNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/k9AFVglQk8SbZPCCZS/giphy.gif"
+    alt="Heart GIF">
+
+  <h1>Rony will you be my Valentine?</h1>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
+const loveText = document.getElementById("loveText");
+const music = document.getElementById("loveMusic");
+
+/* CONFETTI */
+const canvas = document.getElementById("confettiCanvas");
+const confettiInstance = confetti.create(canvas,{resize:true,useWorker:true});
+
+function celebrate(){
+  confettiInstance({
+    particleCount:300,
+    spread:150,
+    origin:{y:0.6}
+  });
+}
+
+/* FLOAT HEARTS */
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+
+    const hearts=["❤️","💖","💗","💕","💘"];
+    heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),7000);
+  },300);
+}
+
+/* NO BUTTON RUNS AWAY */
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+});
+
+/* YES CLICK */
+yesBtn.addEventListener("click",()=>{
+
+  music.volume = 0.7;
+  music.play().catch(()=>{});
+
+  document.body.classList.add("yes-mode");
+
+  card.style.display="none";
+
+  loveText.style.display="block";
+
+  celebrate();
+  startHearts();
+});
+</script>
+
+</body>
+</html>
