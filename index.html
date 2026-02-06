@@ -106,7 +106,7 @@ button{
 
 <div id="loveText">I love you ❤️</div>
 
-<!-- 🎵 MUSIC FROM IMGUR MP4 -->
+
 <video 
   id="bgMusic"
   loop
@@ -121,7 +121,7 @@ button{
 <!-- FIRST PAGE -->
 <div class="card" id="card">
 
-  <!-- ❤️ YOUR HEART GIF -->
+ 
   <img 
     class="heart-gif"
     src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmlraDFzYTlhbmMzcjI4MDlqcHNtcHg3djh1NWw5djRubXc4d3pkNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/k9AFVglQk8SbZPCCZS/giphy.gif"
@@ -178,20 +178,23 @@ noBtn.addEventListener("mouseover",()=>{
 });
 
 /* YES CLICK */
-yesBtn.addEventListener("click",()=>{
+yesBtn.addEventListener("click", () => {
 
-  music.volume = 0.7;
-  music.play().catch(()=>{});
+  const music = document.getElementById("bgMusic");
+
+  music.muted = false;   // unmute after user click
+  music.volume = 0.6;
+  music.play();
 
   document.body.classList.add("yes-mode");
 
-  card.style.display="none";
-
-  loveText.style.display="block";
+  card.style.display = "none";
+  loveText.style.display = "block";
 
   celebrate();
   startHearts();
 });
+
 </script>
 
 </body>
